@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://q4wxivbqi6wr"]
+
+[ext_resource type="Script" uid="uid://gfkpiv74m8an" path="res://terminal.gd" id="1_7d6gb"]
+[ext_resource type="Texture2D" uid="uid://c4vs5gxv4hki3" path="res://Plantilla HUD futurista neón vacía.png" id="2_7d6gb"]
+
+[node name="Terminal_tscn" type="Node2D"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1146.0
+offset_bottom = 654.0
+script = ExtResource("1_7d6gb")
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+layout_mode = 0
+offset_left = 9.0
+offset_right = 1148.0
+offset_bottom = 648.0
+texture = ExtResource("2_7d6gb")
+expand_mode = 1

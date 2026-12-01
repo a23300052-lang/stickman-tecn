@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3 uid="uid://bqfjgqgliigrb"]
+
+[ext_resource type="Script" uid="uid://dlb3ds1e726di" path="res://juego.gd" id="1_ipdbw"]
+[ext_resource type="Texture2D" uid="uid://voo2j20bfx7u" path="res://opciones.png" id="2_n74ki"]
+[ext_resource type="Texture2D" uid="uid://bf15dsstrwbvv" path="res://Laboratorio futurista bajo la luna.png" id="2_xbmtn"]
+[ext_resource type="Texture2D" uid="uid://ccc75tm0uhtbl" path="res://terminal.png" id="3_n74ki"]
+[ext_resource type="PackedScene" uid="uid://cstdg5yhfmcfv" path="res://player.tscn" id="5_xbmtn"]
+[ext_resource type="Script" uid="uid://dsp4e0h45aksc" path="res://suelo.gd" id="6_6v0qg"]
+[ext_resource type="Texture2D" uid="uid://f68go2ojpmup" path="res://Laboratorio futurista bajo la luna (1).png" id="7_cpk6b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6v0qg"]
+size = Vector2(1047.2727, 40)
+
+[node name="Juego" type="Node2D"]
+script = ExtResource("1_ipdbw")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -52.0
+offset_right = 1142.0
+offset_bottom = 640.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_xbmtn")
+expand_mode = 1
+
+[node name="buttons" type="VBoxContainer" parent="."]
+offset_right = 91.0
+offset_bottom = 188.0
+
+[node name="opciones" type="TextureButton" parent="buttons"]
+layout_mode = 2
+texture_normal = ExtResource("2_n74ki")
+
+[node name="terminal" type="TextureButton" parent="buttons"]
+layout_mode = 2
+texture_normal = ExtResource("3_n74ki")
+
+[node name="player" parent="." instance=ExtResource("5_xbmtn")]
+position = Vector2(556, 333)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Suelo" type="StaticBody2D" parent="."]
+position = Vector2(84, 500)
+scale = Vector2(1.1, 1.1)
+script = ExtResource("6_6v0qg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo"]
+position = Vector2(436.3636, 100.00001)
+shape = SubResource("RectangleShape2D_6v0qg")
+one_way_collision = true
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+offset_left = 1140.0
+offset_top = -51.0
+offset_right = 2595.0
+offset_bottom = 645.0
+texture = ExtResource("7_cpk6b")
+expand_mode = 1
