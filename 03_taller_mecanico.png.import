@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qt3mnbsw8qax"
-path="res://.godot/imported/Panel de Código Cyberpunk Neón.png-b14ffc259f8a426fc0c826aceaeb1a67.ctex"
+uid="uid://c2ssaq3rcfu3e"
+path="res://.godot/imported/03_taller_mecanico.png-deed8b26b0e628740e84dc59fd7ccc60.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Panel de Código Cyberpunk Neón.png"
-dest_files=["res://.godot/imported/Panel de Código Cyberpunk Neón.png-b14ffc259f8a426fc0c826aceaeb1a67.ctex"]
+source_file="res://03_taller_mecanico.png"
+dest_files=["res://.godot/imported/03_taller_mecanico.png-deed8b26b0e628740e84dc59fd7ccc60.ctex"]
 
 [params]
 

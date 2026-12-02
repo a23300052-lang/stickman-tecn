@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://hkgvemnjadxo"]
+
+[ext_resource type="Script" uid="uid://del1domn01454" path="res://computadoras.gd" id="1_cnkc2"]
+[ext_resource type="Texture2D" uid="uid://c6jbxssecojrx" path="res://Terminal arcade retrofuturista.png" id="2_c2aen"]
+
+[node name="computadoras" type="Node2D"]
+script = ExtResource("1_cnkc2")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 522.0
+offset_bottom = 280.0
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 856.0
+offset_bottom = 524.0
+texture = ExtResource("2_c2aen")
+expand_mode = 1

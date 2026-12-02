@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://8jpd6dxj7ygi"]
+
+[ext_resource type="Texture2D" uid="uid://8aqq5sdrw16t" path="res://Icono retro de ordenador pixelado neon.png" id="1_3ldpa"]
+
+[node name="computadora del juego" type="Node2D"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 292.0
+offset_bottom = 226.0
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 119.0
+offset_bottom = 101.0
+texture = ExtResource("1_3ldpa")
+expand_mode = 1

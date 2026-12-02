@@ -1,46 +1,33 @@
-[gd_scene load_steps=9 format=3 uid="uid://bqfjgqgliigrb"]
+[gd_scene load_steps=10 format=3 uid="uid://bqfjgqgliigrb"]
 
-[ext_resource type="Script" uid="uid://dlb3ds1e726di" path="res://juego.gd" id="1_ipdbw"]
-[ext_resource type="Texture2D" uid="uid://voo2j20bfx7u" path="res://opciones.png" id="2_n74ki"]
-[ext_resource type="Texture2D" uid="uid://bf15dsstrwbvv" path="res://Laboratorio futurista bajo la luna.png" id="2_xbmtn"]
-[ext_resource type="Texture2D" uid="uid://ccc75tm0uhtbl" path="res://terminal.png" id="3_n74ki"]
 [ext_resource type="PackedScene" uid="uid://cstdg5yhfmcfv" path="res://player.tscn" id="5_xbmtn"]
 [ext_resource type="Script" uid="uid://dsp4e0h45aksc" path="res://suelo.gd" id="6_6v0qg"]
-[ext_resource type="Texture2D" uid="uid://f68go2ojpmup" path="res://Laboratorio futurista bajo la luna (1).png" id="7_cpk6b"]
+[ext_resource type="Texture2D" uid="uid://3j0tj4nab8lf" path="res://02_biblioteca_tecnologica.png" id="6_cpk6b"]
+[ext_resource type="Texture2D" uid="uid://c2ssaq3rcfu3e" path="res://03_taller_mecanico.png" id="6_icdfu"]
+[ext_resource type="Texture2D" uid="uid://2yp6tqd6sfq1" path="res://01_pasillo_tecnologico.png" id="7_icdfu"]
+[ext_resource type="Texture2D" uid="uid://c18phxw4v7isi" path="res://Pasillo ciberpunk de neón en píxeles.png" id="7_l4niy"]
+[ext_resource type="Texture2D" uid="uid://cu05nvk02uvlw" path="res://fondo negro.png" id="8_icdfu"]
+[ext_resource type="Texture2D" uid="uid://cfah34w41osol" path="res://Refugio espacial de neón (1).png" id="8_ybvdj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6v0qg"]
 size = Vector2(1047.2727, 40)
 
 [node name="Juego" type="Node2D"]
-script = ExtResource("1_ipdbw")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -3.0
-offset_top = -52.0
-offset_right = 1142.0
-offset_bottom = 640.0
+offset_left = 1496.0
+offset_top = 19.0
+offset_right = 2516.0
+offset_bottom = 355.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_xbmtn")
 expand_mode = 1
 
-[node name="buttons" type="VBoxContainer" parent="."]
-offset_right = 91.0
-offset_bottom = 188.0
-
-[node name="opciones" type="TextureButton" parent="buttons"]
-layout_mode = 2
-texture_normal = ExtResource("2_n74ki")
-
-[node name="terminal" type="TextureButton" parent="buttons"]
-layout_mode = 2
-texture_normal = ExtResource("3_n74ki")
-
 [node name="player" parent="." instance=ExtResource("5_xbmtn")]
-position = Vector2(556, 333)
+position = Vector2(566, 340)
 collision_layer = 0
 collision_mask = 0
 
@@ -54,10 +41,58 @@ position = Vector2(436.3636, 100.00001)
 shape = SubResource("RectangleShape2D_6v0qg")
 one_way_collision = true
 
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Suelo"]
+position = Vector2(1478.1818, 101.81818)
+shape = SubResource("RectangleShape2D_6v0qg")
+one_way_collision = true
+
 [node name="TextureRect2" type="TextureRect" parent="."]
-offset_left = 1058.0
-offset_top = -50.0
-offset_right = 2513.0
-offset_bottom = 641.0
-texture = ExtResource("7_cpk6b")
+show_behind_parent = true
+offset_left = -3.0
+offset_top = 699.0
+offset_right = 1525.0
+offset_bottom = 1400.0
+texture = ExtResource("6_cpk6b")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+show_behind_parent = true
+offset_left = -7.0
+offset_top = 10.0
+offset_right = 1767.0
+offset_bottom = 645.0
+texture = ExtResource("7_icdfu")
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+offset_left = 24.0
+offset_top = 1442.0
+offset_right = 1831.0
+offset_bottom = 2239.0
+texture = ExtResource("6_icdfu")
+expand_mode = 1
+
+[node name="TextureRect6" type="TextureRect" parent="."]
+show_behind_parent = true
+offset_left = 1775.0
+offset_top = 2.0
+offset_right = 3052.0
+offset_bottom = 706.0
+texture = ExtResource("7_l4niy")
+expand_mode = 1
+
+[node name="TextureRect5" type="TextureRect" parent="."]
+show_behind_parent = true
+offset_left = 28.0
+offset_top = 2258.0
+offset_right = 1700.0
+offset_bottom = 3199.0
+texture = ExtResource("8_ybvdj")
+
+[node name="TextureRect7" type="TextureRect" parent="."]
+show_behind_parent = true
+offset_left = -1948.0
+offset_top = 135.0
+offset_right = -432.0
+offset_bottom = 735.0
+texture = ExtResource("8_icdfu")
 expand_mode = 1

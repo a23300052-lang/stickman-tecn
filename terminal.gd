@@ -3,6 +3,7 @@ extends Control
 # Ajusta estas rutas a tus escenas reales
 const ESCENA_MENU := "res://menu.tscn"
 const ESCENA_JUEGO := "res://juego.tscn"
+const ESCENA_CAJA := "res://caja_de_guardado.tscn"
 
 # Espacio virtual para el codigo del jugador (se ajusta solo al lienzo)
 const ANCHO_VIRTUAL := 400.0
@@ -15,6 +16,7 @@ var capa_mano: Node2D
 var capa_codigo: Node2D
 var color_actual := Color("#55eaff")
 var trazo_actual: Line2D
+var caja_abierta: Node = null
 
 
 func _ready():
@@ -64,6 +66,7 @@ func construir_interfaz():
 	titulo.add_theme_font_size_override("font_size", 22)
 	barra.add_child(titulo)
 
+	crear_boton(barra, "CAJA", alternar_caja)
 	crear_boton(barra, "VOLVER", volver_al_menu)
 	crear_boton(barra, "NUEVO", nuevo)
 	crear_boton(barra, "SALIR", salir_del_juego)
@@ -197,13 +200,45 @@ func borrar_dibujo():
 
 
 func guardar_dibujo():
+	# Cerramos la caja si esta abierta para que no salga en la captura
+	if caja_abierta:
+		alternar_caja()
 	await RenderingServer.frame_post_draw
+
 	var img = get_viewport().get_texture().get_image()
-	var area = Rect2i(lienzo.get_global_rect())
-	img = img.get_region(area)
-	var ruta = "user://dibujo.png"
-	img.save_png(ruta)
-	log_consola("Dibujo guardado en " + ProjectSettings.globalize_path(ruta))
+	img = img.get_region(Rect2i(lienzo.get_global_rect()))
+	img.resize(128, int(128.0 * img.get_height() / img.get_width()))
+
+	if Inventario.guardar_objeto(img, editor_codigo.text):
+		log_consola("Objeto guardado en la caja (%d/20)" % Inventario.objetos.size())
+	else:
+		log_consola("[color=#ff6b6b]La caja esta llena (20/20).[/color]")
+
+
+# ---------- CAJA DE GUARDADO ----------
+
+func alternar_caja():
+	if caja_abierta:
+		caja_abierta.queue_free()
+		caja_abierta = null
+		return
+
+	caja_abierta = load(ESCENA_CAJA).instantiate()
+	add_child(caja_abierta)
+	caja_abierta.objeto_elegido.connect(_on_objeto_elegido)
+
+	# Centrar la caja en la pantalla
+	await get_tree().process_frame
+	if caja_abierta:
+		var tam = caja_abierta.get_node("TextureRect").size
+		caja_abierta.position = (size - tam) / 2.0
+
+
+func _on_objeto_elegido(datos: Dictionary):
+	editor_codigo.text = datos["codigo"]
+	alternar_caja()
+	ejecutar()
+	log_consola("Objeto cargado: " + datos["nombre"])
 
 
 # ---------- MINI LENGUAJE ----------

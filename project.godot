@@ -15,6 +15,10 @@ run/main_scene="uid://cvsjg6e3frcgc"
 config/features=PackedStringArray("4.5", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Inventario="*res://INVENTARIO.gd"
+
 [input]
 
 izquierda={

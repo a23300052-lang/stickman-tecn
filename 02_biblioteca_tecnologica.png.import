@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drhpy3fbgsc8n"
-path="res://.godot/imported/Opciones en Laboratorio Cyberpunk.png-982f2da9d6dd90812f52da5cf08a55f5.ctex"
+uid="uid://3j0tj4nab8lf"
+path="res://.godot/imported/02_biblioteca_tecnologica.png-9da9ed56c05a19fab6016916449f46ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Opciones en Laboratorio Cyberpunk.png"
-dest_files=["res://.godot/imported/Opciones en Laboratorio Cyberpunk.png-982f2da9d6dd90812f52da5cf08a55f5.ctex"]
+source_file="res://02_biblioteca_tecnologica.png"
+dest_files=["res://.godot/imported/02_biblioteca_tecnologica.png-9da9ed56c05a19fab6016916449f46ed.ctex"]
 
 [params]
 
